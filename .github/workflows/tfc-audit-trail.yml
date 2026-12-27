@@ -88,7 +88,7 @@ jobs:
       # The GitHub OIDC token endpoint (*.actions.githubusercontent.com) is
       # allowed by harden-runner itself.
       - name: Harden runner
-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43  # v2.22.3
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c  # v2.24.1
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -163,7 +163,7 @@ jobs:
 
       - name: Authenticate to AWS (GitHub OIDC)
         if: steps.cfg.outputs.configured == 'true' && steps.cfg.outputs.s3 == 'true'
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd  # v6.3.0
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739  # v6.3.3
         with:
           role-to-assume: ${{ vars.STATE_BACKUP_AWS_ROLE_ARN }}
           aws-region: ${{ vars.STATE_BACKUP_AWS_REGION }}
@@ -172,7 +172,7 @@ jobs:
 
       - name: Authenticate to GCP (Workload Identity Federation)
         if: steps.cfg.outputs.configured == 'true' && steps.cfg.outputs.gcs == 'true'
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093  # v3.0.0
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77  # v3.1.0
         with:
           workload_identity_provider: ${{ vars.STATE_BACKUP_GCP_WIF_PROVIDER }}
           service_account: ${{ vars.STATE_BACKUP_GCP_SA }}
